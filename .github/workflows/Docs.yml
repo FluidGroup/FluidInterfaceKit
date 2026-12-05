@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main  # Set a branch name to trigger deployment
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -14,8 +17,8 @@ jobs:
     steps:
       - uses: maxim-lobanov/setup-xcode@v1.1
         with:
-          xcode-version: "26.0"
-      - uses: actions/checkout@v2
+          xcode-version: "26.4.1"
+      - uses: actions/checkout@v6
         with:
           submodules: true  # Fetch Hugo themes (true OR recursive)
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
@@ -28,7 +31,7 @@ jobs:
             --output-path public \
             --hosting-base-path "FluidInterfaceKit"
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         if: ${{ github.ref == 'refs/heads/main' }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
